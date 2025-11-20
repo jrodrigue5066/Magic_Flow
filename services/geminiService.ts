@@ -8,6 +8,7 @@ const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 // Models
 const MODEL_FAST = 'gemini-2.5-flash';
 const MODEL_SMART = 'gemini-3-pro-preview';
+const MODEL_IMAGE = 'gemini-2.5-flash-image';
 
 export const generateDraft = async (
   prompt: string, 
@@ -153,5 +154,44 @@ export const chatWithPartner = async (
   } catch (error) {
     console.error("Chat error:", error);
     throw error;
+  }
+};
+
+export const generateAnimeImage = async (promptContext: string): Promise<string | null> => {
+  if (!promptContext.trim()) return null;
+
+  try {
+    // 1. Generate the image directly using the text context as inspiration
+    const response = await ai.models.generateContent({
+      model: MODEL_IMAGE,
+      contents: {
+        parts: [
+          {
+            text: `Create a high-quality anime style illustration based on this description: "${promptContext}". 
+            The image should be colorful, cinematic, and highly detailed.` 
+          }
+        ]
+      },
+      config: {
+        imageConfig: {
+          aspectRatio: "1:1" // Square for the grid
+        }
+      }
+    });
+
+    // Iterate through parts to find the image
+    if (response.candidates && response.candidates[0] && response.candidates[0].content && response.candidates[0].content.parts) {
+      for (const part of response.candidates[0].content.parts) {
+        if (part.inlineData) {
+          const base64EncodeString = part.inlineData.data;
+          return `data:image/png;base64,${base64EncodeString}`;
+        }
+      }
+    }
+    
+    return null;
+  } catch (error) {
+    console.error("Error generating image:", error);
+    return null;
   }
 };

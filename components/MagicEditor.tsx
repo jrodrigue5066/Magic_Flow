@@ -95,7 +95,11 @@ export const MagicEditor: React.FC<MagicEditorProps> = ({ content, onChange, onS
       <textarea
         ref={textareaRef}
         className="w-full h-full flex-1 resize-none p-12 bg-transparent border-none outline-none text-lg leading-relaxed serif-font text-stone-800 placeholder-stone-300"
-        placeholder="Start writing your masterpiece..."
+        placeholder="Start writing your masterpiece...
+        
+Use markers for images:
+[viñeta: A hero standing in the rain]
+[scene x2: A cyberpunk city street]"
         value={content}
         onChange={(e) => onChange(e.target.value)}
         onSelect={handleSelect}

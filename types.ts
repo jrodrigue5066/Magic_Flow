@@ -24,6 +24,13 @@ export interface FileAttachment {
   data: string; // base64
 }
 
+export interface StoryImage {
+  id: string;
+  url: string;
+  prompt: string;
+  timestamp: number;
+}
+
 export enum AIActionType {
   DRAFT = 'DRAFT',
   REFINE = 'REFINE',
